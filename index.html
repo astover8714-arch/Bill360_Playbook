@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bill360 Sales Playbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Outfit',sans-serif;background:#0a0a0f;color:#e2e8f0;min-height:100vh;}
+  .header{background:linear-gradient(135deg,#0f1117 0%,#1a1f2e 100%);border-bottom:1px solid #1e2535;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .logo-badge{width:42px;height:42px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff;}
+  .logo-area{display:flex;align-items:center;gap:14px;}
+  .header-title{font-size:20px;font-weight:700;color:#fff;}
+  .header-sub{font-size:12px;color:#64748b;margin-top:2px;}
+  .header-tag{background:#1e2535;border:1px solid #334155;border-radius:6px;padding:6px 14px;font-size:12px;color:#94a3b8;}
+  .nav{background:#0d1017;border-bottom:1px solid #1e2535;padding:0 40px;display:flex;gap:0;overflow-x:auto;}
+  .nav-btn{padding:14px 18px;font-size:13px;font-weight:500;color:#64748b;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;font-family:'Outfit',sans-serif;transition:all .2s;}
+  .nav-btn:hover{color:#94a3b8;}
+  .nav-btn.active{color:#3b82f6;border-bottom-color:#3b82f6;}
+  .content{max-width:900px;margin:0 auto;padding:40px;}
+  .section{display:none;}
+  .section.active{display:block;}
+  .card{background:#111827;border:1px solid #1e2535;border-radius:12px;padding:28px;margin-bottom:20px;}
+  .card-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .card-sub{font-size:13px;color:#64748b;margin-bottom:16px;}
+  h2{font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .section-desc{font-size:14px;color:#64748b;margin-bottom:28px;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin:2px;}
+  .pill-blue{background:#1e3a5f;color:#60a5fa;}
+  .pill-purple{background:#2d1b69;color:#a78bfa;}
+  .pill-green{background:#14432a;color:#4ade80;}
+  .pill-red{background:#3b1212;color:#f87171;}
+  .pill-amber{background:#3b2800;color:#fbbf24;}
+  .pill-slate{background:#1e2535;color:#94a3b8;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{background:#1a2035;color:#94a3b8;font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid #1e2535;}
+  td{padding:10px 14px;border-bottom:1px solid #1a2035;color:#cbd5e1;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#131c2e;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+  .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .label-blue{color:#60a5fa;}
+  .label-red{color:#f87171;}
+  .label-green{color:#4ade80;}
+  .label-amber{color:#fbbf24;}
+  .label-slate{color:#94a3b8;}
+  .stages{display:flex;flex-direction:column;gap:16px;}
+  .stage-card{background:#111827;border:1px solid #1e2535;border-radius:10px;padding:20px;display:flex;gap:20px;align-items:flex-start;}
+  .stage-num{min-width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex-shrink:0;}
+  .stage-name{font-weight:700;color:#fff;margin-bottom:4px;}
+  .stage-desc{font-size:13px;color:#94a3b8;margin-bottom:10px;}
+  .obj-card{background:#111827;border:1px solid #1e2535;border-radius:10px;padding:20px;margin-bottom:14px;}
+  .obj-q{font-size:14px;font-weight:600;color:#f87171;margin-bottom:10px;}
+  .obj-a{font-size:13px;color:#cbd5e1;line-height:1.6;}
+  .msg-box{background:#0f1923;border:1px solid #1e3a5f;border-radius:8px;padding:16px 20px;margin:10px 0;font-size:13px;color:#93c5fd;line-height:1.7;font-style:italic;}
+  .avoid-box{background:#1a0f0f;border:1px solid #3b1212;border-radius:8px;padding:16px 20px;margin:10px 0;font-size:13px;color:#f87171;line-height:1.7;}
+  .tip-box{background:#0f1a10;border:1px solid #14432a;border-radius:8px;padding:16px 20px;margin:10px 0;font-size:13px;color:#4ade80;line-height:1.7;}
+  .insight-box{background:#13101f;border:1px solid #2d1b69;border-radius:8px;padding:16px 20px;margin:10px 0;font-size:13px;color:#c4b5fd;line-height:1.7;}
+  .persona{background:#111827;border:1px solid #1e2535;border-radius:12px;padding:24px;}
+  .persona-role{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#60a5fa;margin-bottom:6px;}
+  .persona-name{font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;}
+  .divider{height:1px;background:#1e2535;margin:20px 0;}
+  .signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+  .signal-card{background:#111827;border:1px solid #1e2535;border-radius:8px;padding:14px;}
+  .seg-btn{padding:8px 18px;font-size:13px;font-weight:600;border-radius:6px;border:1px solid #1e2535;background:#111827;color:#64748b;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;}
+  .seg-btn.active{background:#1e3a5f;border-color:#3b82f6;color:#60a5fa;}
+  .signal-icon{font-size:20px;margin-bottom:8px;}
+  .signal-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:4px;}
+  .signal-value{font-size:13px;color:#e2e8f0;font-weight:500;}
+  .demo-step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;}
+  .demo-num{min-width:28px;height:28px;border-radius:6px;background:#1e2535;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#60a5fa;flex-shrink:0;}
+  .demo-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px;}
+  .demo-desc{font-size:13px;color:#94a3b8;line-height:1.5;}
+  .bc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .bc-name{font-size:16px;font-weight:700;color:#fff;}
+  .bc-verdict{font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;background:#14432a;color:#4ade80;}
+  .formula{background:#0f1117;border:1px solid #334155;border-radius:10px;padding:20px;margin:14px 0;}
+  .formula-step{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;}
+  .formula-arrow{color:#3b82f6;font-size:16px;margin-top:1px;}
+  .formula-text{font-size:13px;color:#cbd5e1;line-height:1.5;}
+  .erp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+  .erp-group{background:#0f1117;border:1px solid #1e2535;border-radius:8px;padding:16px;}
+  .erp-group-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:10px;}
+  .erp-item{font-size:13px;color:#cbd5e1;padding:5px 0;border-bottom:1px solid #1a2035;display:flex;align-items:center;gap:8px;}
+  .erp-item:last-child{border-bottom:none;}
+  .erp-dot{width:6px;height:6px;border-radius:50%;background:#3b82f6;flex-shrink:0;}
+  ul{padding-left:18px;}
+  li{font-size:13px;color:#94a3b8;margin-bottom:5px;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-area">
+    <div class="logo-badge">B3</div>
+    <div>
+      <div class="header-title">Bill360 Sales Playbook</div>
+      <div class="header-sub">Mid-Market &amp; Enterprise Edition — AR Automation &amp; Payments</div>
+    </div>
+  </div>
+  <div class="header-tag">2025 Edition</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="show('overview',this)">Overview</button>
+  <button class="nav-btn" onclick="show('icp',this)">ICP</button>
+  <button class="nav-btn" onclick="show('personas',this)">Personas</button>
+  <button class="nav-btn" onclick="show('discovery',this)">Discovery</button>
+  <button class="nav-btn" onclick="show('messaging',this)">Messaging</button>
+  <button class="nav-btn" onclick="show('process',this)">Sales Process</button>
+  <button class="nav-btn" onclick="show('demo',this)">Demo Guide</button>
+  <button class="nav-btn" onclick="show('competitive',this)">Competitive</button>
+  <button class="nav-btn" onclick="show('objections',this)">Objections</button>
+  <button class="nav-btn" onclick="show('linkedin',this)">LinkedIn</button>
+  <button class="nav-btn" onclick="show('closing',this)">Closing</button>
+</div>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <h2>Company &amp; Product Overview</h2>
+    <p class="section-desc">What Bill360 is, where it plays, and why it wins in enterprise finance environments.</p>
+
+    <div class="card">
+      <div class="card-title">The One-Line Positioning</div>
+      <p style="font-size:15px;color:#e2e8f0;line-height:1.7;margin-bottom:14px;font-style:italic;">"Bill360 helps enterprise finance teams convert invoices into cash faster by embedding modern payment infrastructure directly into their existing ERP — no replacement, no disruption."</p>
+    </div>
+
+    <div class="insight-box" style="margin-bottom:20px;">
+      <div class="label" style="color:#a78bfa;">The Strategic Insight</div>
+      Finance organizations have modern ERPs. What they don't have is a modern payment and receivables execution layer. Invoices are generated in the ERP. Payments happen somewhere else. Remittance reconciliation happens manually. That gap creates operational drag across the entire order-to-cash cycle. <strong style="color:#e2e8f0;">Bill360 closes that gap.</strong>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">What Bill360 Does</div>
+        <ul style="margin-top:8px;">
+          <li>Digital invoice delivery &amp; payment options</li>
+          <li>Embedded B2B payment acceptance</li>
+          <li>Automated reconciliation &amp; remittance matching</li>
+          <li>Customer collaboration around invoices &amp; disputes</li>
+          <li>Centralized visibility across AR operations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">What Bill360 Is Not</div>
+        <ul style="margin-top:8px;">
+          <li>Not an ERP replacement</li>
+          <li>Not an accounting system</li>
+          <li>Not a standalone payment gateway</li>
+          <li>Not a one-size-fits-all tool</li>
+        </ul>
+        <p style="font-size:12px;color:#64748b;margin-top:10px;">The ERP stays. Bill360 becomes the receivables execution layer that sits on top of it.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Supported ERP Environments</div>
+      <div class="card-sub">Bill360 is designed to operate natively in enterprise and mid-market finance environments.</div>
+      <div class="erp-grid">
+        <div class="erp-group">
+          <div class="erp-group-title">Mid-Market ERP</div>
+          <div class="erp-item"><div class="erp-dot"></div>NetSuite</div>
+          <div class="erp-item"><div class="erp-dot"></div>Acumatica</div>
+          <div class="erp-item"><div class="erp-dot"></div>Sage Intacct</div>
+          <div class="erp-item"><div class="erp-dot"></div>Sage 300</div>
+          <div class="erp-item"><div class="erp-dot"></div>Microsoft Dynamics 365 Business Central</div>
+        </div>
+        <div class="erp-group">
+          <div class="erp-group-title">Enterprise ERP &amp; Platforms</div>
+          <div class="erp-item"><div class="erp-dot"></div>Microsoft Dynamics 365 Finance (F&amp;O)</div>
+          <div class="erp-item"><div class="erp-dot"></div>Oracle E-Business Suite</div>
+          <div class="erp-item"><div class="erp-dot"></div>Oracle Fusion Cloud</div>
+          <div class="erp-item"><div class="erp-dot"></div>SAP S/4HANA</div>
+          <div class="erp-item"><div class="erp-dot"></div>Salesforce Ecosystems</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="label label-green">Sales Team Note</div>
+      Our approach is not one-size-fits-all. Each ERP environment has a specific deployment path. Your job is to qualify the opportunity — the right technical approach follows. Do not speculate on implementation details during early-stage conversations.
+    </div>
+  </div>
+
+  <!-- ICP -->
+  <div id="icp" class="section">
+    <h2>Ideal Customer Profile</h2>
+    <p class="section-desc">Who to target, what signals to look for, and when to walk away.</p>
+    <!-- Segment Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:20px;">
+      <button class="seg-btn active" onclick="showSeg('mid',this)">Mid-Market</button>
+      <button class="seg-btn" onclick="showSeg('enterprise',this)">Large Enterprise</button>
+    </div>
+
+    <!-- Mid-Market -->
+    <div id="seg-mid" class="seg-panel">
+      <div class="insight-box" style="margin-bottom:16px;">
+        <div class="label" style="color:#a78bfa;">Segment Profile</div>
+        Growing B2B companies running mid-market ERPs. AR is often managed by a small team. Pain is real but not always quantified. Speed to value matters.
+      </div>
+      <div class="signal-grid" style="margin-bottom:20px;">
+        <div class="signal-card"><div class="signal-icon">🏢</div><div class="signal-label">Company Size</div><div class="signal-value">50 – 500 employees</div></div>
+        <div class="signal-card"><div class="signal-icon">💰</div><div class="signal-label">Revenue</div><div class="signal-value">$10M – $50M</div></div>
+        <div class="signal-card"><div class="signal-icon">📦</div><div class="signal-label">Model</div><div class="signal-value">B2B, invoices customers</div></div>
+        <div class="signal-card"><div class="signal-icon">🖥️</div><div class="signal-label">ERP</div><div class="signal-value">NetSuite, Acumatica, Sage, D365 BC</div></div>
+        <div class="signal-card"><div class="signal-icon">📄</div><div class="signal-label">Invoice Volume</div><div class="signal-value">100–500/month</div></div>
+        <div class="signal-card"><div class="signal-icon">👥</div><div class="signal-label">AR Team</div><div class="signal-value">1–5 person AR team</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">🟢 Strong Fit Signals</div>
+          <ul style="margin-top:8px;">
+            <li>On NetSuite, Acumatica, Sage Intacct, Sage 300, or D365 BC</li>
+            <li>Small AR team doing everything manually</li>
+            <li>Absorbing card fees / no surcharging</li>
+            <li>CFO or Controller actively focused on cash flow</li>
+            <li>DSO above 35 days</li>
+            <li>Growing invoice volume, team can't scale</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">🔴 Disqualify</div>
+          <ul style="margin-top:8px;">
+            <li>ERP not on supported list</li>
+            <li>Fewer than ~50 invoices/month</li>
+            <li>B2C or POS-only model</li>
+            <li>No interest in digital payments</li>
+            <li>No budget authority or timeline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Large Enterprise -->
+    <div id="seg-enterprise" class="seg-panel" style="display:none;">
+      <div class="insight-box" style="margin-bottom:16px;">
+        <div class="label" style="color:#a78bfa;">Segment Profile</div>
+        Complex enterprise finance environments. Multi-entity, shared services AR, high invoice volume. IT and finance both involved. The ERP is sacred — lead with no-disruption.
+      </div>
+      <div class="signal-grid" style="margin-bottom:20px;">
+        <div class="signal-card"><div class="signal-icon">🏢</div><div class="signal-label">Company Size</div><div class="signal-value">100 – 5,000+ employees</div></div>
+        <div class="signal-card"><div class="signal-icon">💰</div><div class="signal-label">Revenue</div><div class="signal-value">$25M – $1B+</div></div>
+        <div class="signal-card"><div class="signal-icon">📦</div><div class="signal-label">Model</div><div class="signal-value">B2B, complex payment flows</div></div>
+        <div class="signal-card"><div class="signal-icon">🖥️</div><div class="signal-label">ERP</div><div class="signal-value">SAP, Oracle EBS/Fusion, D365 F&O</div></div>
+        <div class="signal-card"><div class="signal-icon">📄</div><div class="signal-label">Invoice Volume</div><div class="signal-value">500+/month</div></div>
+        <div class="signal-card"><div class="signal-icon">🏗️</div><div class="signal-label">Structure</div><div class="signal-value">Multi-entity / shared services</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">🟢 Strong Fit Signals</div>
+          <ul style="margin-top:8px;">
+            <li>On SAP S/4HANA, Oracle EBS, Oracle Fusion, or D365 F&O</li>
+            <li>Multi-entity or shared services AR structure</li>
+            <li>Manual reconciliation consuming AR team hours</li>
+            <li>CFO or VP Finance driving DSO improvement initiative</li>
+            <li>High card fee absorption across large volume</li>
+            <li>IT bandwidth is a concern (no-disruption message wins)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">🔴 Disqualify</div>
+          <ul style="margin-top:8px;">
+            <li>ERP not on supported list</li>
+            <li>Already fully automated with entrenched competitor</li>
+            <li>No executive sponsor (CFO/Controller)</li>
+            <li>Active ERP migration underway — revisit post-migration</li>
+            <li>No near-term budget cycle alignment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Best-Fit Industries</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <span class="pill pill-blue">Wholesale / Distribution</span>
+        <span class="pill pill-blue">Manufacturing</span>
+        <span class="pill pill-blue">Business Services</span>
+        <span class="pill pill-blue">Staffing / Workforce</span>
+        <span class="pill pill-blue">Construction / Field Services</span>
+        <span class="pill pill-blue">Healthcare B2B</span>
+        <span class="pill pill-blue">Technology / SaaS (B2B)</span>
+        <span class="pill pill-blue">Logistics &amp; Supply Chain</span>
+        <span class="pill pill-blue">Shared Services Finance</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAS -->
+  <div id="personas" class="section">
+    <h2>Buyer Personas</h2>
+    <p class="section-desc">Know your audience before the first call. These are the people who buy, influence, and block.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <div class="persona">
+        <div class="persona-role">Economic Buyer / Final Decision</div>
+        <div class="persona-name">The CFO / VP Finance</div>
+        <div class="two-col">
+          <div><div class="label label-blue">They Care About</div>
+            <ul><li>Cash flow &amp; working capital optimization</li><li>DSO reduction</li><li>Cost of card acceptance</li><li>Finance team efficiency</li><li>Risk &amp; financial controls</li></ul>
+          </div>
+          <div><div class="label label-red">Their Pain Points</div>
+            <ul><li>Lack of real-time cash visibility</li><li>High card processing costs eating margin</li><li>AR team can't scale without headcount</li><li>No unified view of receivables across entities</li></ul>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="label label-green">How to Sell to Them</div>
+        <p style="font-size:13px;color:#94a3b8;">Lead with outcomes: faster cash, lower DSO, reduced processing cost. Quantify the ROI early. Frame Bill360 as a strategic finance infrastructure decision, not a software purchase.</p>
+      </div>
+
+      <div class="persona">
+        <div class="persona-role">Key Influencer &amp; Champion</div>
+        <div class="persona-name">The Controller</div>
+        <div class="two-col">
+          <div><div class="label label-blue">They Care About</div>
+            <ul><li>Reconciliation accuracy &amp; speed</li><li>Month-end close efficiency</li><li>Clean ERP data integrity</li><li>Audit trail &amp; compliance</li></ul>
+          </div>
+          <div><div class="label label-red">Their Pain Points</div>
+            <ul><li>Payments arriving without remittance detail</li><li>Manual matching consuming AR team hours</li><li>Disconnected payment data and ERP records</li></ul>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="label label-green">How to Sell to Them</div>
+        <p style="font-size:13px;color:#94a3b8;">Focus on automated reconciliation and ERP data integrity. Show how payments flow back into their system cleanly. Make their close process easier — they become your internal champion.</p>
+      </div>
+
+      <div class="persona">
+        <div class="persona-role">Operational Champion / Day-to-Day User</div>
+        <div class="persona-name">Director / Head of AR or Shared Services</div>
+        <div class="two-col">
+          <div><div class="label label-blue">They Care About</div>
+            <ul><li>Team workload &amp; capacity</li><li>Collections efficiency</li><li>Customer payment experience</li><li>Visibility across all AR activity</li></ul>
+          </div>
+          <div><div class="label label-red">Their Pain Points</div>
+            <ul><li>Staff overwhelmed by manual follow-up</li><li>No single view of invoice and payment status</li><li>Customer disputes slowing collections</li></ul>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="label label-green">How to Sell to Them</div>
+        <p style="font-size:13px;color:#94a3b8;">Show the platform. Demonstrate how automated reminders, digital payment portals, and dispute collaboration reduce their team's manual burden. They influence the decision heavily — treat them like a buyer.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DISCOVERY -->
+  <div id="discovery" class="section">
+    <h2>Discovery Framework</h2>
+    <p class="section-desc">Qualify hard. The right questions surface the real pain — and expose whether there's a deal.</p>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">Core Discovery Questions</div>
+      <div class="card-sub">Sourced from Bill360's enterprise finance messaging — use these with CFOs, Controllers, and AR leaders</div>
+      <table>
+        <thead><tr><th>Category</th><th>Question</th><th>What You're Qualifying</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill pill-blue">AR Operations</span></td><td>How much time does your AR team spend reconciling payments to invoices?</td><td>Manual reconciliation pain; automation opportunity</td></tr>
+          <tr><td><span class="pill pill-blue">Payments</span></td><td>What percentage of your customer payments still arrive via check?</td><td>Digital payment gap; change appetite</td></tr>
+          <tr><td><span class="pill pill-purple">ERP Workflow</span></td><td>Do payments currently reconcile automatically inside your ERP, or is that still manual work?</td><td>Integration gap; automation fit</td></tr>
+          <tr><td><span class="pill pill-purple">Cash Visibility</span></td><td>How quickly can your finance team see which invoices have actually been paid?</td><td>Visibility gap; CFO pain</td></tr>
+          <tr><td><span class="pill pill-amber">Cost</span></td><td>Are you absorbing your card processing fees, or passing them through?</td><td>Surcharging opportunity; cost pain</td></tr>
+          <tr><td><span class="pill pill-amber">Scale</span></td><td>How many invoices are you processing per month, and is that growing?</td><td>Volume fit; urgency signal</td></tr>
+          <tr><td><span class="pill pill-green">Structure</span></td><td>Are you managing AR across multiple entities or business units?</td><td>Multi-entity complexity; shared services fit</td></tr>
+          <tr><td><span class="pill pill-red">Decision</span></td><td>Who else would need to be involved in a decision like this?</td><td>Buying committee map</td></tr>
+          <tr><td><span class="pill pill-red">Urgency</span></td><td>Is there a reason to move on this in the next 90 days?</td><td>Timeline &amp; budget cycle</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">🟢 You Have a Deal When...</div>
+        <ul style="margin-top:8px;">
+          <li>On a supported ERP</li>
+          <li>Manual reconciliation is a real problem</li>
+          <li>DSO improvement is a stated priority</li>
+          <li>CFO or Controller is in the room</li>
+          <li>Budget exists or is justifiable</li>
+          <li>500+ invoices/month</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🔴 Pump the Brakes When...</div>
+        <ul style="margin-top:8px;">
+          <li>ERP is not on supported list</li>
+          <li>No stated pain around collections or reconciliation</li>
+          <li>Decision maker not accessible</li>
+          <li>No budget authority or near-term timeline</li>
+          <li>"We're happy with how things work today"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGING -->
+  <div id="messaging" class="section">
+    <h2>Value Proposition &amp; Messaging</h2>
+    <p class="section-desc">What to say, to whom, and how to differentiate cleanly.</p>
+
+    <div class="card">
+      <div class="card-title">Core Value Proposition</div>
+      <p style="font-size:15px;color:#e2e8f0;line-height:1.7;font-style:italic;">"Bill360 provides the payment execution and receivables orchestration layer that connects directly into enterprise finance systems — enabling companies to accelerate cash flow without replacing their ERP."</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">The Strategic Framing That Wins Enterprise Deals</div>
+      <div class="card-sub">Use this narrative structure in first conversations with finance leaders</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+        <div style="background:#0f1117;border-left:3px solid #3b82f6;padding:12px 16px;border-radius:0 6px 6px 0;">
+          <p style="font-size:13px;color:#cbd5e1;line-height:1.6;"><strong style="color:#fff;">Step 1 — Acknowledge the ERP:</strong> "Most companies your size have a solid ERP in place. It handles invoicing, accounting, and financial reporting well."</p>
+        </div>
+        <div style="background:#0f1117;border-left:3px solid #6366f1;padding:12px 16px;border-radius:0 6px 6px 0;">
+          <p style="font-size:13px;color:#cbd5e1;line-height:1.6;"><strong style="color:#fff;">Step 2 — Identify the gap:</strong> "Where most finance teams still have drag is what happens after the invoice leaves the ERP — payment collection, remittance matching, and cash visibility."</p>
+        </div>
+        <div style="background:#0f1117;border-left:3px solid #4ade80;padding:12px 16px;border-radius:0 6px 6px 0;">
+          <p style="font-size:13px;color:#cbd5e1;line-height:1.6;"><strong style="color:#fff;">Step 3 — Position Bill360:</strong> "We sit in that layer. We don't touch your ERP — we connect to it. And we automate everything from payment acceptance to reconciliation back into your system."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Persona-Tailored Messaging</div>
+      <table style="margin-top:8px;">
+        <thead><tr><th>Persona</th><th>Lead Message</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CFO</strong></td><td>Accelerate cash flow. Reduce DSO. Lower the cost of card acceptance through surcharging. Real-time visibility into what's paid and what's not — without replacing your ERP.</td></tr>
+          <tr><td><strong>Controller</strong></td><td>Payments reconcile automatically back into your ERP the moment they're received. No manual matching. Cleaner data. Faster close.</td></tr>
+          <tr><td><strong>AR Director / Shared Services</strong></td><td>Automated reminders. Digital payment portal. Dispute collaboration tools. Your team focuses on escalations — not chasing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Key Differentiators</div>
+      <div class="two-col" style="margin-top:8px;">
+        <div>
+          <div class="label label-blue">vs. ERP Replacement</div>
+          <p style="font-size:13px;color:#94a3b8;">We don't displace the ERP — we extend it. No rip-and-replace. Faster time to value, lower risk, zero disruption to finance operations.</p>
+        </div>
+        <div>
+          <div class="label label-blue">vs. Payment Processors</div>
+          <p style="font-size:13px;color:#94a3b8;">Processors handle the transaction. We handle the entire receivables cycle — delivery, collection, reconciliation, and visibility. Different category.</p>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="label label-blue">vs. Standalone AR Tools</div>
+          <p style="font-size:13px;color:#94a3b8;">Unlike point solutions, Bill360 connects payment execution directly to ERP reconciliation. End-to-end, not just one piece of the puzzle.</p>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="label label-blue">vs. Building In-House</div>
+          <p style="font-size:13px;color:#94a3b8;">Enterprise teams that try to build this layer inside their ERP spend months and still end up with partial automation. We're purpose-built and deploy faster.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALES PROCESS -->
+  <div id="process" class="section">
+    <h2>Sales Process &amp; Stages</h2>
+    <p class="section-desc">Enterprise deals are multi-threaded. Know your stage, know your next move.</p>
+    <div class="stages">
+      <div class="stage-card">
+        <div class="stage-num">1</div>
+        <div class="stage-body">
+          <div class="stage-name">Prospecting &amp; Outreach</div>
+          <div class="stage-desc">Identify ICP targets by ERP platform, industry, and org size. Make first contact via LinkedIn, cold outreach, or partner referral.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="pill pill-blue">LinkedIn Identity+Belonging</span><span class="pill pill-blue">Email outreach</span><span class="pill pill-blue">Partner referrals</span>
+          </div>
+          <div style="font-size:12px;color:#64748b;">✅ Exit: Discovery call booked with a finance leader</div>
+        </div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">2</div>
+        <div class="stage-body">
+          <div class="stage-name">Discovery</div>
+          <div class="stage-desc">Run full discovery. Qualify ERP environment, AR pain, payment method mix, reconciliation workflow, and buying authority.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="pill pill-purple">Discovery questions</span><span class="pill pill-purple">Stakeholder mapping</span><span class="pill pill-purple">ERP confirmation</span>
+          </div>
+          <div style="font-size:12px;color:#64748b;">✅ Exit: Qualified opportunity; demo scheduled with right stakeholders</div>
+        </div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">3</div>
+        <div class="stage-body">
+          <div class="stage-name">Demo &amp; Presentation</div>
+          <div class="stage-desc">Tailored walkthrough focused on their ERP environment and specific pain points. Lead with the receivables gap narrative.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="pill pill-green">ERP-aware demo</span><span class="pill pill-green">Persona-specific story</span>
+          </div>
+          <div style="font-size:12px;color:#64748b;">✅ Exit: Strong interest; pricing and scoping conversation initiated</div>
+        </div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">4</div>
+        <div class="stage-body">
+          <div class="stage-name">Proposal &amp; Evaluation</div>
+          <div class="stage-desc">Send proposal with ROI model. Engage all stakeholders — CFO, Controller, AR Director. Handle objections. Confirm budget and timeline.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="pill pill-amber">ROI model</span><span class="pill pill-amber">Multi-stakeholder alignment</span><span class="pill pill-amber">Objection handling</span>
+          </div>
+          <div style="font-size:12px;color:#64748b;">✅ Exit: Verbal yes / contract sent</div>
+        </div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-num">5</div>
+        <div class="stage-body">
+          <div class="stage-name">Close &amp; Handoff</div>
+          <div class="stage-desc">Contract signed. Thorough CS handoff with full context. Align on implementation path based on ERP environment.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="pill pill-green">Signed contract</span><span class="pill pill-green">CS handoff</span><span class="pill pill-green">ERP onboarding path</span>
+          </div>
+          <div style="font-size:12px;color:#64748b;">✅ Exit: Customer activated on platform</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO GUIDE -->
+  <div id="demo" class="section">
+    <h2>Demo &amp; Presentation Guide</h2>
+    <p class="section-desc">Lead with their pain. Show the gap. Position Bill360 as the layer that closes it.</p>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title">Enterprise Demo Flow</div>
+      <div class="card-sub">~35–45 minutes. CFO-first narrative unless told otherwise.</div>
+      <div class="demo-step"><div class="demo-num">1</div><div><div class="demo-title">Recap &amp; Frame the Gap (5 min)</div><div class="demo-desc">Repeat back discovery findings. "You mentioned payments are still being matched manually, and you don't have real-time visibility into what's collected." Then introduce the receivables execution layer concept — not the product yet.</div></div></div>
+      <div class="demo-step"><div class="demo-num">2</div><div><div class="demo-title">Invoice Delivery &amp; Automation (8 min)</div><div class="demo-desc">Show digital invoice delivery, automated reminders, and customer payment portal. Connect to AR Director pain: "this replaces the manual follow-up your team is doing today."</div></div></div>
+      <div class="demo-step"><div class="demo-num">3</div><div><div class="demo-title">Payment Acceptance &amp; Surcharging (8 min)</div><div class="demo-desc">ACH, card, surcharging. CFO moment: quantify the cost savings from surcharging vs. absorbing fees. Keep the compliance angle visible — it's a risk reduction story too.</div></div></div>
+      <div class="demo-step"><div class="demo-num">4</div><div><div class="demo-title">ERP Reconciliation (8 min)</div><div class="demo-desc">Show how payments flow back into the ERP automatically with remittance detail. Controller moment: "no more manual matching — it posts directly." This is often where enterprise deals get emotionally won.</div></div></div>
+      <div class="demo-step"><div class="demo-num">5</div><div><div class="demo-title">Cash Visibility &amp; Reporting (5 min)</div><div class="demo-desc">Real-time AR dashboard, aging, payment behavior trends. CFO and Head of Shared Services both care here. Frame it as a forecasting tool, not just a report.</div></div></div>
+      <div class="demo-step"><div class="demo-num">6</div><div><div class="demo-title">Q&amp;A + Next Steps (5 min)</div><div class="demo-desc">"Based on what you've seen — does this address what you described in our first conversation?" Never leave without a confirmed next action and a named next step owner on their side.</div></div></div>
+    </div>
+
+    <div class="tip-box">
+      <div class="label label-green">ERP Awareness Rule</div>
+      Know their ERP before the demo. Reference it by name during the reconciliation section: "when a payment comes in, it syncs back into [their ERP] automatically." It signals you're not showing a generic demo — you understand their environment.
+    </div>
+  </div>
+
+  <!-- COMPETITIVE -->
+  <div id="competitive" class="section">
+    <h2>Competitive Intelligence</h2>
+    <p class="section-desc">Know what you're up against. Win on category definition.</p>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="bc-header"><div class="bc-name">Nuvei</div><div class="bc-verdict">Win with AR depth</div></div>
+      <div class="label label-red">Their Gaps</div>
+      <ul style="margin-top:6px;margin-bottom:14px;">
+        <li>Payment processor — not an AR automation platform</li>
+        <li>Weak ACH offering; higher cost structure</li>
+        <li>Surcharging compliance gaps create customer risk</li>
+        <li>No automated reconciliation back into the ERP</li>
+        <li>Not purpose-built for enterprise AR workflows</li>
+      </ul>
+      <div class="label label-green">How to Win</div>
+      <p style="font-size:13px;color:#94a3b8;">Reframe the category. "Nuvei processes payments. We automate accounts receivable." Then show the reconciliation layer — that's where Nuvei has nothing. If they're comparing on price, bring in DSO improvement ROI to shift the conversation.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="bc-header"><div class="bc-name">Versapay / Gaviti</div><div class="bc-verdict">Win on ERP fit + speed</div></div>
+      <div class="label label-red">Their Gaps</div>
+      <ul style="margin-top:6px;margin-bottom:14px;">
+        <li>Positioned further up-market; complex deployments</li>
+        <li>Higher TCO for mid-market companies</li>
+        <li>Longer implementation timelines</li>
+        <li>Less native fit across all ERPs we support</li>
+      </ul>
+      <div class="label label-green">How to Win</div>
+      <p style="font-size:13px;color:#94a3b8;">Speed to value and right-sized fit. We deploy faster, cost less to own, and our ERP integrations are purpose-built for the environments our customers actually run.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="bc-header"><div class="bc-name">ERP-Native Modules (Built-in AR)</div><div class="bc-verdict">Win on payment execution</div></div>
+      <div class="label label-red">Their Gaps</div>
+      <ul style="margin-top:6px;margin-bottom:14px;">
+        <li>ERP AR modules handle invoicing — not payment execution</li>
+        <li>No embedded digital payment acceptance</li>
+        <li>No surcharging capability</li>
+        <li>Customer payment portals are limited or nonexistent</li>
+      </ul>
+      <div class="label label-green">How to Win</div>
+      <p style="font-size:13px;color:#94a3b8;">"The ERP handles the accounting side — we handle the money side. They're built to do different things. That's exactly why we connect to the ERP rather than compete with it."</p>
+    </div>
+
+    <div class="card">
+      <div class="bc-header"><div class="bc-name">Status Quo / Doing Nothing</div><div class="bc-verdict">Most common "competitor"</div></div>
+      <div class="label label-red">Why They Stay</div>
+      <ul style="margin-top:6px;margin-bottom:14px;">
+        <li>Don't realize the fully-loaded cost of manual AR</li>
+        <li>Fear of disrupting ERP environment</li>
+        <li>IT bandwidth concerns</li>
+        <li>No internal champion pushing for change</li>
+      </ul>
+      <div class="label label-green">How to Win</div>
+      <p style="font-size:13px;color:#94a3b8;">Quantify the cost of doing nothing. Card fee volume × annual transactions = real dollars. DSO × daily revenue = cash sitting on the table. And lead with the no-ERP-disruption message — it removes the biggest objection before they raise it.</p>
+    </div>
+  </div>
+
+  <!-- OBJECTIONS -->
+  <div id="objections" class="section">
+    <h2>Objection Handling</h2>
+    <p class="section-desc">Common enterprise objections and how to flip them.</p>
+    <div class="obj-card"><div class="obj-q">"We already have a process that works."</div><div class="obj-a">Totally fair — most of our customers said the same thing. What we usually find is the process works, but at a cost nobody has added up. How much time is your AR team spending on payment matching every month? Most finance leaders are surprised when they calculate it.</div></div>
+    <div class="obj-card"><div class="obj-q">"We don't want to touch our ERP."</div><div class="obj-a">That's exactly our model — we don't touch the ERP. We connect to it. Your ERP stays as the system of record. We sit in the layer between your ERP and your customers, handling everything from payment delivery to reconciliation back into the system. No disruption.</div></div>
+    <div class="obj-card"><div class="obj-q">"Our customers won't pay a surcharge."</div><div class="obj-a">That comes up a lot. In B2B, most commercial customers are indifferent to a small surcharge on card — especially when ACH is offered as a no-fee alternative. Many actually prefer ACH. The result is you stop absorbing the fee entirely, and most customers don't push back.</div></div>
+    <div class="obj-card"><div class="obj-q">"We're not ready to make a change right now."</div><div class="obj-a">Understood — what would need to be true for the timing to be right? Is it budget cycle, IT bandwidth, or something else? I ask because implementation is lighter than most expect, and the ROI tends to show up quickly. I'd rather understand what the real blocker is than follow up blindly in six months.</div></div>
+    <div class="obj-card"><div class="obj-q">"IT needs to be involved and they're backed up."</div><div class="obj-a">Makes sense. We actually work directly with IT teams on ERP integration — it's a well-defined process and doesn't require a heavy lift on their end. Would it help to have our technical team talk to yours directly? We can scope the integration effort in one conversation.</div></div>
+    <div class="obj-card"><div class="obj-q">"We're evaluating a few options."</div><div class="obj-a">That's smart — you should. What I'd encourage you to pressure-test is whether the other options actually close the reconciliation loop back into your ERP, or if they're primarily payment portals. That's where most solutions fall short, and it's where the real operational drag lives.</div></div>
+    <div class="obj-card"><div class="obj-q">"We built something internally."</div><div class="obj-a">How's that going? Most teams that build internally end up with partial automation — they solve one piece but not the full cycle. We're purpose-built for this, and we maintain the platform as payment rails, surcharging regulations, and ERP versions evolve. That's a heavy ongoing cost to build and maintain internally.</div></div>
+  </div>
+
+  <!-- LINKEDIN -->
+  <div id="linkedin" class="section">
+    <h2>LinkedIn Outreach Psychology</h2>
+    <p class="section-desc">The Identity + Belonging technique for AR &amp; Finance leaders. High acceptance, zero pitch.</p>
+
+    <div class="card">
+      <div class="card-title">Why This Works: The Psychology</div>
+      <div class="card-sub">People accept connections when your message signals community, not outreach</div>
+      <p style="font-size:13px;color:#94a3b8;line-height:1.7;margin-bottom:16px;">AR and finance professionals strongly identify with their function. When they feel you're <em>one of them</em> — someone operating in the same professional world — acceptance rates jump significantly. The key is signaling shared identity and belonging without triggering sales pattern recognition.</p>
+      <div class="two-col">
+        <div>
+          <div class="label label-green">What Triggers Acceptance</div>
+          <ul style="margin-top:6px;">
+            <li>Shared professional identity reference</li>
+            <li>"Small world" / community language</li>
+            <li>No mention of your product or company</li>
+            <li>Using "others" or "people in the space"</li>
+          </ul>
+        </div>
+        <div>
+          <div class="label label-red">What Kills Acceptance</div>
+          <ul style="margin-top:6px;">
+            <li>Any mention of what you sell</li>
+            <li>"I help companies..." framing</li>
+            <li>"Would love to learn more about your business"</li>
+            <li>Anything resembling an intro pitch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AR &amp; Finance Identity Triggers</div>
+      <div class="card-sub">Reference these — they activate professional identity in your target personas</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+        <span class="pill pill-blue">Accounts Receivable</span>
+        <span class="pill pill-blue">Invoice-to-Cash</span>
+        <span class="pill pill-blue">Order-to-Cash</span>
+        <span class="pill pill-blue">Finance Operations</span>
+        <span class="pill pill-blue">Working Capital</span>
+        <span class="pill pill-blue">Cash Flow</span>
+        <span class="pill pill-blue">Shared Services Finance</span>
+        <span class="pill pill-blue">Receivables Orchestration</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">High-Performing Connection Message Formula</div>
+      <div class="formula">
+        <div class="formula-step"><div class="formula-arrow">→</div><div class="formula-text"><strong style="color:#fff;">Greeting</strong> — brief, casual</div></div>
+        <div class="formula-step"><div class="formula-arrow">→</div><div class="formula-text"><strong style="color:#fff;">Shared professional identity</strong> — reference their world, not yours</div></div>
+        <div class="formula-step"><div class="formula-arrow">→</div><div class="formula-text"><strong style="color:#fff;">Light industry observation</strong> — signals you're in the community</div></div>
+      </div>
+      <div class="label label-green" style="margin-top:16px;">Strong Universal Message</div>
+      <div class="msg-box">Hey [Name], great to connect. Always good meeting others working in accounts receivable and the invoice-to-cash space. It's a small world in AR.</div>
+      <p style="font-size:11px;color:#64748b;margin-top:4px;">✓ Identity trigger &nbsp;✓ Belonging signal &nbsp;✓ Zero pitch</p>
+      <div class="label label-green" style="margin-top:16px;">Alternative Version</div>
+      <div class="msg-box">Hey [Name], great to connect. I always enjoy connecting with others in the accounts receivable and invoice-to-cash space — it's interesting seeing how teams approach AR today.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Persona-Specific Variants</div>
+      <div class="label label-blue">AR Manager / Director of AR</div>
+      <div class="msg-box">Hey [Name], great to connect. Always good connecting with others working in accounts receivable — it's a small world in AR.</div>
+      <div class="label label-blue" style="margin-top:16px;">Controller</div>
+      <div class="msg-box">Hey [Name], great to connect. Always good connecting with people in finance leadership who work closely with accounts receivable and invoice-to-cash.</div>
+      <div class="label label-blue" style="margin-top:16px;">CFO / VP Finance</div>
+      <div class="msg-box">Hey [Name], great to connect. Always enjoy connecting with finance leaders working through the challenges of cash flow and working capital — it's a space I'm closely involved in.</div>
+      <div class="label label-blue" style="margin-top:16px;">Head of Shared Services</div>
+      <div class="msg-box">Hey [Name], great to connect. Always good meeting others in shared services finance — interesting seeing how teams are managing the order-to-cash cycle at scale.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">The "Others" Micro-Tactic</div>
+      <div class="card-sub">One word choice that signals community over outreach</div>
+      <div class="tip-box"><div class="label label-green">Use This Language</div>"others in accounts receivable" — "people in the invoice-to-cash space" — "others working in AR" — "people managing order-to-cash"</div>
+      <div class="avoid-box" style="margin-top:12px;"><div class="label label-red">Never Say This</div>"I help companies automate AR" — "We work with finance teams" — "Would love to connect and learn more about your business"<br/><br/>These trigger sales pattern recognition immediately and tank your acceptance rate.</div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div id="closing" class="section">
+    <h2>Closing &amp; Handoff</h2>
+    <p class="section-desc">Close with confidence. Hand off with context. Enterprise onboarding lives or dies by the handoff.</p>
+    <div class="two-col" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="card-title">Closing Tactics</div>
+        <ul style="margin-top:8px;">
+          <li><strong style="color:#e2e8f0;">Assumptive:</strong> "Let's get the agreement over to you this week — what's the best contact for contracts?"</li>
+          <li><strong style="color:#e2e8f0;">ROI close:</strong> "Based on what we calculated, you're absorbing $X in card fees annually and your team is spending Y hours on manual matching. That math changes on day one."</li>
+          <li><strong style="color:#e2e8f0;">Urgency close:</strong> Tie to fiscal year end, quarter close, budget cycle, or heavy collections period.</li>
+          <li><strong style="color:#e2e8f0;">No-disruption close:</strong> For hesitant buyers — "We're not asking you to change your ERP or your workflow. We're adding one layer that makes everything else easier."</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Pre-Close Checklist</div>
+        <ul style="margin-top:8px;">
+          <li>All stakeholders (CFO, Controller, AR) aligned ✓</li>
+          <li>ERP environment confirmed ✓</li>
+          <li>All objections surfaced and addressed ✓</li>
+          <li>ROI documented and shared ✓</li>
+          <li>Contract / proposal sent ✓</li>
+          <li>IT introduction made (if needed) ✓</li>
+          <li>Follow-up date confirmed ✓</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">CS Handoff — What to Pass Along</div>
+      <div class="card-sub">Never hand off cold. Context is what turns a signed contract into a live customer.</div>
+      <table>
+        <thead><tr><th>What to Share</th><th>Why It Matters</th></tr></thead>
+        <tbody>
+          <tr><td>ERP platform &amp; version</td><td>Drives the entire onboarding and integration path</td></tr>
+          <tr><td>Key contacts and their roles</td><td>CS knows who's the champion vs. day-to-day user</td></tr>
+          <tr><td>Primary pain points from discovery</td><td>CS can speak to what was promised and prioritize setup accordingly</td></tr>
+          <tr><td>Payment methods in scope</td><td>Determines activation priorities (ACH, card, surcharging)</td></tr>
+          <tr><td>Invoice volume &amp; structure</td><td>Informs onboarding complexity and timeline</td></tr>
+          <tr><td>Any commitments made during sale</td><td>Prevents broken expectations and churn risk</td></tr>
+          <tr><td>Multi-entity structure (if applicable)</td><td>CS scopes correctly for shared services environments</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showSeg(id, btn) {
+  document.querySelectorAll('.seg-panel').forEach(p => p.style.display='none');
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('seg-'+id).style.display='block';
+  btn.classList.add('active');
+}
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
